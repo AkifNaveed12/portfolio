@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: #efece4;
+  --color-card: #f7f5f0;
+  --color-ink: #1d1c1a;
+  --color-body: #4a4842;
+  --color-muted: #6b6860;
+  --color-faint: #69655c;
+  --color-line: #ddd8cc;
+  --color-chip: #e9e5db;
+  --color-link: #1f6f46;
+  --color-link-tint: #e2efe6;
+  --color-honey: #f6e5c3;
+  --color-honey-ink: #7a4b0b;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --shadow-pill: inset 0 1px 0 #fff, 0 1px 2px rgb(70 55 25 / 0.12), 0 6px 16px -6px rgb(70 55 25 / 0.25);
+  --shadow-lift: 0 18px 32px -20px rgb(70 55 25 / 0.5);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  scrollbar-color: #c9c2b2 var(--color-ground);
+  scroll-padding-top: 96px;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #cde8d6;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Load-in for the first viewport: CSS-only so content never waits on JS. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}

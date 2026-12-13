@@ -15,12 +15,13 @@ export const site = {
   url: "https://portfolio-muhammad-akif-naveed.vercel.app",
 };
 
-export type Lang = "Python" | "TypeScript" | "C++" | "Java";
+export type Lang = "Python" | "TypeScript" | "C++" | "Java" | "Dart";
 export const langColor: Record<Lang, string> = {
   Python: "#1F6F46",
   TypeScript: "#B7791F",
   "C++": "#C2552D",
   Java: "#7A4B0B",
+  Dart: "#2F7F6F",
 };
 
 export type Project = {
@@ -40,26 +41,29 @@ export type Project = {
   mono?: { text: string; bg: string };
   live?: string;
   repo?: string;
+  /** Android download, shown as its own button. */
+  apk?: string;
   demo?: { src: string; poster: string; loop: string };
 };
 
 export const projects: Project[] = [
   {
-    name: "DataVault",
+    name: "Kairon",
     flagship: true,
-    category: "AI · Synthetic Data Platform",
-    badge: "Runner-up · 2nd of 30",
+    category: "Adaptive Study Planner · Android",
+    badge: "Team of 2 · Full-stack",
     summary:
-      "Turns an English or Urdu request into a privacy-safe synthetic dataset with intact relationships. CTGAN/TVAE with deterministic fallbacks, differential privacy, PII masking and TSTR evaluation. I owned the backend, AI pipeline and deployment.",
-    lang: "Python",
-    stack: "FastAPI · SDV · React",
-    thumb: "/img/projects/datavault.webp",
-    live: "https://datavaultplatform.vercel.app",
-    repo: "https://github.com/AkifNaveed12/Schema-aware-synthetic-data-platform",
+      "Miss a study session, not your weekly goal. Kairon turns your timetable, routines and weekly goals into a schedule, and moves a missed session into free time later in the week without touching classes. Built with Hamza Ali; I worked full-stack, from the Flutter app to the FastAPI backend and Supabase.",
+    lang: "Dart",
+    stack: "Flutter · FastAPI · Supabase",
+    thumb: "/img/projects/kairon.webp",
+    live: "https://getkairon.vercel.app/",
+    repo: "https://github.com/AkifNaveed12/Kairon",
+    apk: "https://github.com/AkifNaveed12/Kairon/releases",
     demo: {
-      src: "/video/datavault-demo.mp4",
-      poster: "/video/datavault-poster.jpg",
-      loop: "/video/datavault-loop.mp4",
+      src: "/video/kairon-demo.mp4",
+      poster: "/video/kairon-poster.jpg",
+      loop: "/video/kairon-loop.mp4",
     },
   },
   {
@@ -94,6 +98,24 @@ export const projects: Project[] = [
     repo: "https://github.com/AkifNaveed12/face-recognition-attendance-system",
   },
   {
+    name: "DataVault",
+    flagship: true,
+    category: "AI · Synthetic Data Platform",
+    badge: "Runner-up · 2nd of 30",
+    summary:
+      "Turns an English or Urdu request into a privacy-safe synthetic dataset with intact relationships. CTGAN/TVAE with deterministic fallbacks, differential privacy, PII masking and TSTR evaluation. I owned the backend, AI pipeline and deployment.",
+    lang: "Python",
+    stack: "FastAPI · SDV · React",
+    thumb: "/img/projects/datavault.webp",
+    live: "https://datavaultplatform.vercel.app",
+    repo: "https://github.com/AkifNaveed12/Schema-aware-synthetic-data-platform",
+    demo: {
+      src: "/video/datavault-demo.mp4",
+      poster: "/video/datavault-poster.jpg",
+      loop: "/video/datavault-loop.mp4",
+    },
+  },
+  {
     name: "NOVA AI",
     cover: "/img/covers/nova.webp",
     category: "Voice · Vision · LLM",
@@ -106,7 +128,6 @@ export const projects: Project[] = [
   },
   {
     name: "Waris Nama AI",
-    flagship: true,
     category: "LegalTech · AI",
     badge: "4th · HackData V1",
     summary:

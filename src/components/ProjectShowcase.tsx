@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FaGithub } from "react-icons/fa6";
-import { LuArrowUpRight, LuChevronDown, LuPlay, LuX } from "react-icons/lu";
+import { LuArrowUpRight, LuChevronDown, LuDownload, LuPlay, LuX } from "react-icons/lu";
 import AccordionGallery from "@/components/AccordionGallery";
 import { langColor, type Project } from "@/content";
 
@@ -113,7 +113,7 @@ function FlagshipOverlay({ p, onDemo }: { p: Project; onDemo: (d: Project["demo"
         )}
       </span>
       <span className="mt-1 block text-[13px] text-white/65">{p.category}</span>
-      <span className="mt-3 line-clamp-3 block max-w-[560px] text-[15px] leading-relaxed text-white/85">{p.summary}</span>
+      <span className="mt-3 line-clamp-4 block max-w-[600px] text-[15px] leading-relaxed text-white/85">{p.summary}</span>
       <span className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-2 flex items-center gap-1.5 text-[13px] text-white/75">
           <i className="size-2 rounded-full" style={{ background: langColor[p.lang] }} />
@@ -132,6 +132,11 @@ function FlagshipOverlay({ p, onDemo }: { p: Project; onDemo: (d: Project["demo"
         {p.repo && (
           <a href={p.repo} target="_blank" rel="noreferrer" className={`${linkBtn} bg-white/15 backdrop-blur hover:bg-white/25`}>
             <FaGithub className="size-3.5" /> Code
+          </a>
+        )}
+        {p.apk && (
+          <a href={p.apk} target="_blank" rel="noreferrer" className={`${linkBtn} bg-white/15 backdrop-blur hover:bg-white/25`}>
+            <LuDownload className="size-3.5" /> Download APK
           </a>
         )}
       </span>

@@ -77,6 +77,23 @@ function Socials({ compact }: { compact?: boolean }) {
   );
 }
 
+// schema.org Person, so search engines can show a profile card.
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: site.short,
+  url: site.url,
+  image: `${site.url}/img/portrait-color.webp`,
+  jobTitle: "AI & Full-stack Engineer",
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Wah Cantt", addressCountry: "PK" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "COMSATS University Islamabad, Wah Campus" },
+  worksFor: { "@type": "Organization", name: "Looponics", url: site.agency },
+  knowsAbout: ["Artificial Intelligence", "Machine Learning", "Full-stack development", "FastAPI", "React", "Next.js", "Python"],
+  sameAs: [site.github, site.linkedin, site.agency],
+};
+
 export default async function Home() {
   const gh = await getContributions();
 
@@ -86,6 +103,7 @@ export default async function Home() {
       <SideNav />
       <Hero contributions={gh.total.lastYear} />
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       <main className="overflow-x-clip">
         <Section id="projects" title="Selected work" sub="Hover a project to play it. Every one is live or has its code public." wide>
           <Heatmap days={gh.contributions} total={gh.total.lastYear} user={site.githubUser} />

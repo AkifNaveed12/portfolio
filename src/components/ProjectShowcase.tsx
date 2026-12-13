@@ -25,8 +25,18 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
 
   return (
     <>
+      {/* Phones: the accordion is too cramped to read, so each project gets a full card. */}
+      <ul className="mt-8 grid gap-4 min-[521px]:hidden">
+        {flagships.map((p) => (
+          <li key={p.name} className="overflow-hidden rounded-[24px] bg-ink">
+            <img src={p.thumb} alt={`${p.name} landing page`} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
+            <FlagshipOverlay p={p} onDemo={openDemo} plain />
+          </li>
+        ))}
+      </ul>
+
       <AccordionGallery
-        className="mt-8"
+        className="mt-8 max-[520px]:!hidden"
         height={500}
         radius={24}
         gap={10}
@@ -103,17 +113,19 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   );
 }
 
-function FlagshipOverlay({ p, onDemo }: { p: Project; onDemo: (d: Project["demo"]) => void }) {
+function FlagshipOverlay({ p, onDemo, plain }: { p: Project; onDemo: (d: Project["demo"]) => void; plain?: boolean }) {
   return (
-    <span className="block bg-gradient-to-t from-black/85 via-black/60 to-transparent p-5 pt-16 text-white sm:p-7 sm:pt-24">
+    <span
+      className={`block text-white ${plain ? "p-5" : "bg-gradient-to-t from-black/85 via-black/60 to-transparent p-5 pt-16 sm:p-7 sm:pt-24"}`}
+    >
       <span className="flex flex-wrap items-center gap-2">
-        <span className="text-[26px] leading-tight font-semibold tracking-[-0.02em] sm:text-[30px]">{p.name}</span>
+        <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] sm:text-[30px]">{p.name}</h3>
         {p.badge && (
           <span className="rounded-md bg-honey px-1.5 py-0.5 font-mono text-xs text-honey-ink">{p.badge}</span>
         )}
       </span>
       <span className="mt-1 block text-[13px] text-white/65">{p.category}</span>
-      <span className="mt-3 line-clamp-4 block max-w-[600px] text-[15px] leading-relaxed text-white/85">{p.summary}</span>
+      <span className={`mt-3 block max-w-[600px] text-[15px] leading-relaxed text-white/85 ${plain ? "" : "line-clamp-4"}`}>{p.summary}</span>
       <span className="mt-4 flex flex-wrap items-center gap-2">
         <span className="mr-2 flex items-center gap-1.5 text-[13px] text-white/75">
           <i className="size-2 rounded-full" style={{ background: langColor[p.lang] }} />

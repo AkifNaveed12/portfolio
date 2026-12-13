@@ -11,7 +11,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/akif-naveed-malik30",
   whatsapp: "https://wa.me/923010040014",
   agency: "https://www.looponics.tech",
-  cv: "/cv/Muhammad_Akif_Naveed_CV.pdf",
+  // Bump ?v= whenever the PDF is replaced, so no cache serves the old resume.
+  cv: "/cv/Muhammad_Akif_Naveed_CV.pdf?v=2026-12-13",
   url: "https://portfolio-muhammad-akif-naveed.vercel.app",
 };
 
@@ -296,7 +297,7 @@ export const journey: JourneyItem[] = [
 
 export const awards = [
   { place: "2nd / 30", event: "HackData V2 · Runner-up", project: "DataVault · schema-aware synthetic data", proof: "/certs/hackdatav2.webp" },
-  { place: "Gold", event: "PNY AI Engineering Program", project: "Six-month AI engineering program", proof: "/certs/pny-gold-medal.webp" },
+  { place: "Gold Medalist", event: "PNY AI Engineering Program", project: "Six-month AI engineering program", proof: "/certs/pny-gold-medal.webp" },
   { place: "11 / 75", event: "NASCON Web Dev Hackathon", project: "Financify · multi-tenant CRM" },
   { place: "4th", event: "HackData V1", project: "Waris Nama AI · inheritance law assistant", proof: "/certs/hackdata-v1-4th.webp" },
   { place: "4th", event: "MTM Hackathon", project: "Smart Doctor Connect AI", proof: "/certs/mtm-hackathon-4th.webp" },

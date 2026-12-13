@@ -15,7 +15,7 @@ export function profileText() {
   return `NAME: ${site.name} (goes by Akif). Based in ${site.location}, UTC+5, remote-friendly.
 ROLE: AI & full-stack engineer. BS Software Engineering at COMSATS University Islamabad, Wah campus (2024-2028), CGPA 3.70.
 FOCUS: full-stack products and the AI systems inside them: FastAPI backends, React/Next.js frontends, ML/LLM models, automation (n8n).
-AVAILABILITY: open to software engineering and AI internships and roles, and to freelance/client projects (also through his agency Looponics, ${site.agency}).
+AVAILABILITY: open to software engineering and AI internships and roles, to AI research collaborations worldwide (research is a real interest: I co-authored an explainable deep-learning MRI classification paper and want to keep publishing in applied AI/ML), and to freelance/client projects (also through his agency Looponics, ${site.agency}).
 CONTACT: email ${site.email} | WhatsApp ${site.whatsapp} | LinkedIn ${site.linkedin} | GitHub ${site.github} | CV ${site.url}${site.cv}
 STACK: Python, TypeScript, JavaScript, C++, Java; React, Next.js, FastAPI, Tailwind; PostgreSQL, Supabase, MySQL; PyTorch, TensorFlow, scikit-learn, OpenCV, Hugging Face, LangChain, Groq, Streamlit; Docker, Vercel, Render, Git, n8n.
 PROJECTS:

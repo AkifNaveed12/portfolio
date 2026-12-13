@@ -6,7 +6,7 @@ import { site } from "@/content";
 const facts = [
   { Icon: LuMapPin, title: "Wah Cantt, Pakistan", sub: "UTC+5, remote-friendly" },
   { Icon: LuCpu, title: "AI systems, APIs, product UI", sub: "From models to shipped apps" },
-  { Icon: LuCheck, title: "Open to internships", sub: "Software & AI roles" },
+  { Icon: LuCheck, title: "Open to internships & research", sub: "Software & AI roles · AI research collaborations worldwide" },
 ];
 
 const rise = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -38,7 +38,8 @@ export function Hero({ contributions }: { contributions: number }) {
           </h1>
           <p className="rise mt-7 max-w-[540px] text-[19px] leading-[1.55] text-white/70" style={rise(2)}>
             I&apos;m Muhammad Akif Naveed. I build full-stack products and the AI systems inside them: FastAPI
-            backends, React frontends and the models in between.
+            backends, React frontends and the models in between. I also do applied AI research and am open to
+            collaborating on it.
           </p>
 
           <div className="rise mt-8 flex flex-wrap gap-3" style={rise(3)}>

@@ -12,7 +12,7 @@ export const site = {
   whatsapp: "https://wa.me/923010040014",
   agency: "https://www.looponics.tech",
   // Bump ?v= whenever the PDF is replaced, so no cache serves the old resume.
-  cv: "/cv/Muhammad_Akif_Naveed_CV.pdf?v=2026-12-13",
+  cv: "/cv/Muhammad_Akif_Naveed_CV.pdf?v=2026-12-13-2",
   url: "https://portfolio-muhammad-akif-naveed.vercel.app",
 };
 

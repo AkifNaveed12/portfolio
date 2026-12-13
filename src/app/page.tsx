@@ -13,9 +13,10 @@ import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { Hero } from "@/components/Hero";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { SideNav } from "@/components/SideNav";
+import { Sessions } from "@/components/Sessions";
 import { StackSection } from "@/components/StackSection";
 import { Testimonials } from "@/components/Testimonials";
-import { approach, awards, journey, projects, research, site, testimonials } from "@/content";
+import { approach, awards, journey, projects, research, sessions, site, testimonials } from "@/content";
 import snapshot from "@/data/contributions.json";
 
 type Contributions = { total: { lastYear: number }; contributions: Day[] };
@@ -109,6 +110,10 @@ export default async function Home() {
 
         <Section id="stack" title="What I work with" sub="Drag the ring, or hover a logo to see it in colour." wide>
           <StackSection />
+        </Section>
+
+        <Section id="sessions" title="Sessions I've led" sub="Teaching what I build: bootcamps, hackathon prep and career guidance for students." wide>
+          <Sessions items={sessions} />
         </Section>
 
         <Section id="testimonials" title="What people say" sub="From a client, my research supervisor, my fellowship mentor and my internship." wide>

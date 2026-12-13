@@ -1,11 +1,22 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { LuArrowUpRight, LuFileText } from "react-icons/lu";
 import BorderGlow from "@/components/BorderGlow";
 import type { research as Research } from "@/content";
 
 export function ResearchCard({ r }: { r: typeof Research }) {
   const preview = r.link.replace(/\/view.*$/, "/preview");
+  // Drive's viewer is ~8s of third-party loading; start it only when the reader is near.
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <BorderGlow
       backgroundColor="#0b0b0a"
@@ -44,8 +55,8 @@ export function ResearchCard({ r }: { r: typeof Research }) {
             <LuFileText className="size-4" /> Read the paper <LuArrowUpRight className="size-4" />
           </a>
         </div>
-        <div className="overflow-hidden rounded-[22px] border border-white/10 bg-white">
-          <iframe src={preview} title={`Paper: ${r.title}`} loading="lazy" className="h-[420px] w-full sm:h-[520px]" allow="autoplay" />
+        <div ref={box} className="h-[420px] overflow-hidden rounded-[22px] border border-white/10 bg-white sm:h-[520px]">
+          {near && <iframe src={preview} title={`Paper: ${r.title}`} className="h-full w-full" allow="autoplay" />}
         </div>
       </div>
     </BorderGlow>

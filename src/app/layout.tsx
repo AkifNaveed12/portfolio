@@ -22,8 +22,9 @@ export const viewport: Viewport = { themeColor: "#efece4" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body>
+    // Extensions (e.g. ones adding bis_skin_checked) edit the DOM before hydration; ignore those attribute diffs here.
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <SmoothScroll />
         {children}
       </body>

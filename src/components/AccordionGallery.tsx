@@ -190,13 +190,23 @@ const AccordionGallery = ({
     []
   );
 
+  // Only stream/play while the gallery is on screen, so videos never cost the initial load.
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '200px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     videoRefs.current.forEach((v, i) => {
       if (!v) return;
-      if (i === active && !prefersReduced) v.play().catch(() => {});
+      if (i === active && onScreen && !prefersReduced) v.play().catch(() => {});
       else v.pause();
     });
-  }, [active, prefersReduced]);
+  }, [active, onScreen, prefersReduced]);
 
   const handleEnter = (i: number) => {
     if (trigger === 'hover') setActive(i);

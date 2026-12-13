@@ -51,9 +51,8 @@ export const projects: Project[] = [
     name: "Kairon",
     flagship: true,
     category: "Adaptive Study Planner · Android",
-    badge: "Team of 2 · Full-stack",
     summary:
-      "Miss a study session, not your weekly goal. Kairon turns your timetable, routines and weekly goals into a schedule, and moves a missed session into free time later in the week without touching classes. Built with Hamza Ali; I worked full-stack, from the Flutter app to the FastAPI backend and Supabase.",
+      "Miss a study session, not your weekly goal. Kairon turns your timetable, routines and weekly goals into a schedule, and moves a missed session into free time later in the week without touching classes.",
     lang: "Dart",
     stack: "Flutter · FastAPI · Supabase",
     thumb: "/img/projects/kairon.webp",
@@ -87,11 +86,11 @@ export const projects: Project[] = [
   {
     name: "Face Recognition Attendance",
     flagship: true,
-    category: "Computer Vision",
+    category: "Rollcall · Face attendance for offices & schools",
     summary:
-      "MTCNN detection and FaceNet embeddings with blink liveness to block photo spoofing, behind 10 JWT-secured FastAPI endpoints with admin and student dashboards.",
+      "Walk up, blink, you're in. A shared kiosk takes attendance by face: a blink proves a live person (MediaPipe, in the browser), then the API matches the face with OpenCV YuNet + SFace. Multi-tenant Office and School workspaces with invite codes, a day register, department heatmaps and CSV reports. Faces are stored only as 128-number embeddings, never as photos.",
     lang: "Python",
-    stack: "PyTorch · FastAPI",
+    stack: "React · FastAPI · OpenCV · Postgres",
     thumb: "/img/projects/face-attendance.webp",
     live: "https://face-recognition-attendance-system-jet.vercel.app",
     video: "/video/face-attendance-loop.mp4",
@@ -311,6 +310,68 @@ export const stack: { label: string; items: string[] }[] = [
   { label: "I automate with", items: ["n8n", "Zapier", "Make"] },
 ];
 
+export type Session = {
+  title: string;
+  org: string;
+  format: string;
+  image: string;
+  alt: string;
+  accent: string;
+  /** What I taught; `people` is the headcount for that part. */
+  parts: { topic: string; detail: string; people: number }[];
+};
+
+export const sessions: Session[] = [
+  {
+    title: "Python to AI Kickoff",
+    org: "GDG on Campus, CUI Wah",
+    format: "Virtual · 3-day bootcamp",
+    image: "/img/sessions/python-ai.webp",
+    alt: "Slide from the Python to AI bootcamp comparing NumPy arrays and Pandas DataFrames",
+    accent: "#1F6F46",
+    parts: [
+      {
+        topic: "Python, NumPy and Pandas to practical data science",
+        detail:
+          "Python fundamentals, NumPy arrays and numerical computing, Pandas DataFrames for loading, cleaning and transforming data, exploratory data analysis, and real data-science applications on datasets like Titanic, ending with how data science, machine learning and AI connect.",
+        people: 70,
+      },
+    ],
+  },
+  {
+    title: "Hackathon prep series",
+    org: "For student hackathon teams",
+    format: "In person · 3 sessions",
+    image: "/img/sessions/hackathons.webp",
+    alt: "Akif pointing at a projected screen while teaching a hackathon session",
+    accent: "#B7791F",
+    parts: [
+      { topic: "Hackathon kickoff", detail: "What a hackathon really asks for, planning fast under a deadline, and forming a balanced team.", people: 20 },
+      {
+        topic: "AI-assisted coding",
+        detail: "Structuring a repo with .md context files, testing as you go, and agentic coding with skills and MCP servers.",
+        people: 30,
+      },
+      { topic: "Secure backends & production UI", detail: "Building backends that hold up (auth, validation, secrets) and a production-grade UI inside hackathon time.", people: 50 },
+    ],
+  },
+  {
+    title: "Career awareness & beginner roadmap",
+    org: "For junior students",
+    format: "In person · guidance session",
+    image: "/img/sessions/career.webp",
+    alt: "Students in a lecture hall during the career awareness session",
+    accent: "#C2552D",
+    parts: [
+      {
+        topic: "Where to start in software and AI",
+        detail: "The career paths open in software and AI, a step-by-step roadmap for beginners, and how to start building projects early instead of waiting.",
+        people: 40,
+      },
+    ],
+  },
+];
+
 export type Testimonial = {
   quote: string;
   name: string;
@@ -319,12 +380,12 @@ export type Testimonial = {
   link?: { label: string; href: string };
 };
 
-// Drafts written from what each person agreed to say: get each one's sign-off on the
+// Sidra Usman and Lain Dain quotes are their own words; the others are drafts: get sign-off on the
 // exact wording before publishing. The Lain Dain quote is verbatim from their letter.
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Akif was professional from our first conversation to the final handoff. He understood what WovenEarth needed, kept us updated without being asked, and delivered on time. I'd recommend him to anyone who needs reliable development work.",
+      "Working with you on our website was a wonderful experience from start to finish. You understood our vision for WovenEarth and translated it into a site that truly reflects who we are. Your professionalism, clear communication, and attention to detail made the whole process seamless. We'd happily recommend you to anyone looking for a dedicated and talented web developer.",
     name: "Sidra Usman",
     role: "Founder, WovenEarth",
     initials: "SU",

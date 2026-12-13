@@ -1,4 +1,4 @@
-import { awards, journey, projects, research, site, testimonials } from "@/content";
+import { awards, journey, projects, research, sessions, site, testimonials } from "@/content";
 
 // Everything the assistant may say about Akif. Built from the same content the page renders,
 // so the bot can never claim more than the site does.
@@ -8,6 +8,9 @@ export function profileText() {
     .join("\n");
   const j = journey.map((x) => `- ${x.when}: ${x.title}, ${x.org}. ${x.detail}`).join("\n");
   const a = awards.map((x) => `- ${x.place}, ${x.event}: ${x.project}`).join("\n");
+  const sx = sessions
+    .map((x) => `- ${x.title} (${x.org}, ${x.format}): ` + x.parts.map((q) => `${q.topic}, ${q.people} people: ${q.detail}`).join(" | "))
+    .join("\n");
   const t = testimonials.map((x) => `- ${x.name} (${x.role}): "${x.quote}"`).join("\n");
   return `NAME: ${site.name} (goes by Akif). Based in ${site.location}, UTC+5, remote-friendly.
 ROLE: AI & full-stack engineer. BS Software Engineering at COMSATS University Islamabad, Wah campus (2024-2028), CGPA 3.70.
@@ -22,6 +25,15 @@ EXPERIENCE & JOURNEY:
 ${j}
 AWARDS:
 ${a}
+SESSIONS I'VE LED (teaching):
+${sx}
+CURRENT WORK:
+- Freelance developer at WovenEarth (emerging Pakistani womenswear brand), Nov 16, 2026 to present: I am developing their brand website, building their social pages, and working on business development for the brand.
+- Founder of Looponics (${site.agency}), an engineering agency: web and mobile apps, AI-powered SaaS, business automation and agentic AI workflows for clients.
+- AI Engineering Fellow at Dev Weekends.
+PROJECT DETAILS:
+- Kairon (adaptive study planner for Android): built as a two-person team with Hamza Ali; I worked full-stack, on the Flutter app (including the timetable) and the FastAPI backend with Supabase. Import a timetable from an image, PDF or spreadsheet, or enter it manually; add fixed routines and a weekly goal such as 10 hours of FastAPI practice. AI helps interpret the imports; a rule-based scheduler decides where sessions fit, and a missed session is moved into free time later in the week without moving classes. Website https://getkairon.vercel.app/ · Code https://github.com/AkifNaveed12/Kairon · Android APK https://github.com/AkifNaveed12/Kairon/releases
+- Rollcall (Face Recognition Attendance): kiosk check-in by face with blink liveness (MediaPipe in the browser), matching with OpenCV YuNet + SFace on a FastAPI API, Postgres on Neon, React 19 + Vite web app; Office and School workspaces, admin register, heatmaps, CSV reports; faces stored only as embeddings.
 WHAT PEOPLE SAY:
 ${t}`;
 }

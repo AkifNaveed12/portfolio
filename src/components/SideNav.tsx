@@ -11,6 +11,7 @@ const sections = [
   ["journey", "Journey"],
   ["awards", "Awards"],
   ["stack", "Stack"],
+  ["sessions", "Sessions"],
   ["testimonials", "Testimonials"],
   ["contact", "Contact"],
   ["ask", "Ask Akif"],
